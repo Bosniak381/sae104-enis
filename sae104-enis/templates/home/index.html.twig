@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+    <section class="hero">
+        <p class="hello">Bonjour, je suis</p>
+        <h1>Enis Kulovic</h1>
+        <p class="subtitle">Etudiant en BUT Réseaux & Télécommunications à l'IUT</p>
+        <a class="btn" href="#"> Voir mes projets</a>
+    </section>
+
+    <section class="skills">
+        <h2>Ce que je fais</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Réseaux</h3>
+                <p>Configuration de switchs, VLAN et adressage IP</p>
+            </div>
+              <div class="card">
+                <h3>Systèmes</h3>
+                <p>Administration Linux et Windows, services réseau.</p>
+            </div>
+            <div class="card">
+                <h3>Développement web</h3>
+                <p>HTML, CSS, PHP et Symfony.</p>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
