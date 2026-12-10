@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}CV{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Mon CV</h1>
+        <a class="btn btn-primary" href="/cv.pdf" target="_blank">Télécharger en PDF</a>
+    </div>
+
+    <h2 class="h4 text-primary">Formation</h2>
+    <ul class="list-group mb-4">
+        <li class="list-group-item"><strong>2025 – en cours</strong> · BUT Réseaux & Télécommunications – IUT de Roanne</li>
+        <li class="list-group-item"><strong>2024-2025</strong> · BAC Général Charles Gabriel Pravaz</li>
+    </ul>
+
+    <h2 class="h4 text-primary">Expériences</h2>
+    <ul class="list-group mb-4">
+        <li class="list-group-item"><strong></strong> · Stage 2024-2025 à Intermarché</li>
+    </ul>
+
+    <h2 class="h4 text-primary">Compétences</h2>
+    <div class="mb-4">
+        <span class="badge bg-primary">Réseaux 9/10</span>
+        <span class="badge bg-primary">Linux 8/10</span>
+        <span class="badge bg-primary">Windows Server 6/10</span>
+        <span class="badge bg-primary">HTML / CSS 6/10</span>
+        <span class="badge bg-primary">PHP / Symfony 6/10</span>
+    </div>
+
+    <h2 class="h4 text-primary">Langues</h2>
+    <ul class="list-group">
+        <li class="list-group-item">Français – langue maternelle</li>
+        <li class="list-group-item">Anglais – niveau B1 </li>
+        <li class="list-group-item">Bosniaque - langue maternelle </li>
+    </ul>
+{% endblock %}

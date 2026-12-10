@@ -1,31 +1,42 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Accueil{% endblock %}
+{% block title %}Home{% endblock %}
 
 {% block body %}
-    <section class="hero">
-        <p class="hello">Hello, i'am</p>
-        <h1>Enis Kulovic</h1>
-        <p class="subtitle">Student in a Bachelor's degree (BUT) in Networks & Telecommunications at the IUT</p>
-        <a class="btn" href="#"> See my projects</a>
+    <section class="text-center py-5" lang="en">
+        <p class="text-primary mb-1">Hi, I'm</p>
+        <h1 class="display-4 fw-bold">Enis Kulovic</h1>
+        <p class="lead text-body-secondary">Student in a Bachelor's degree (BUT) in Networks & Telecommunications at the IUT</p>
+        <a class="btn btn-primary btn-lg mt-3" href="{{ path('app_hobbie') }}">See my hobbies</a>
     </section>
 
-    <section class="skills">
-        <h2>What i do</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>Networks</h3>
-                <p>Switchs configuration, VLAN and IP addresses.</p>
+    <section class="py-4" lang="en">
+        <h2 class="text-center mb-4">What I do</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h3 class="h5 card-title">Networks</h3>
+                        <p class="card-text">Switch configuration, VLANs and IP addressing.</p>
+                    </div>
+                </div>
             </div>
-              <div class="card">
-                <h3>Systems</h3>
-                <p>Linux and Windows administration, network services.</p>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h3 class="h5 card-title">Systems</h3>
+                        <p class="card-text">Linux and Windows administration, network services.</p>
+                    </div>
+                </div>
             </div>
-            <div class="card">
-                <h3>Web devlopment</h3>
-                <p>HTML, CSS, PHP and Symfony.</p>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h3 class="h5 card-title">Web development</h3>
+                        <p class="card-text">HTML, CSS, PHP and Symfony.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
-
 {% endblock %}
