@@ -1,0 +1,187 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Portfolio{% endblock %}
+
+{% block body %}
+    <h1>Mon portfolio de compétences</h1>
+    <p class="lead text-body-secondary mb-5">
+        BUT R&T 1re année. Pour chaque apprentissage critique (AC) : les ressources ou SAÉ où je l'ai travaillé,
+        une preuve, mon auto-évaluation (de 1 = débutant à 4 = autonome) et mon analyse selon le modèle de Gibbs.
+    </p>
+
+
+    {# ===================== RT1 ===================== #}
+    <h2 class="border-bottom pb-2">RT1 – Administrer les réseaux et l'Internet</h2>
+    <p class="text-body-secondary">Niveau 1 – Assister l'administrateur du réseau</p>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3 class="h5 card-title">AC11.06 – Installer un poste client, expliquer la procédure mise en place</h3>
+            <p>
+                <span class="badge bg-primary">R1.08</span>
+                <span class="badge bg-secondary">Auto-évaluation : 3 / 4</span>
+            </p>
+
+            <h4 class="h6 text-primary">① Expérience</h4>
+            <p>Lors d'un TP, j'ai installé un contrôleur de domaine Samba Active Directory sur un serveur Ubuntu (domaine domain.lan). J'ai ensuite relié une machine cliente Ubuntu à ce serveur, puis une machine virtuelle Windows 10. J'ai activé le partage de fichiers et créé des mots de passe pour les utilisateurs du domaine.</p>
+
+            <h4 class="h6 text-primary">② Sentiments</h4>
+            <p>J'ai été frustré par les nombreux blocages pendant l'installation, surtout quand des commandes qui devaient marcher renvoyaient des erreurs.</p>
+
+            <h4 class="h6 text-primary">③ Évaluation</h4>
+            <p>Le résultat final fonctionne : le client Ubuntu et le poste Windows 10 sont reliés au serveur, avec partage de fichiers et comptes utilisateurs. En revanche, j'ai rencontré plusieurs erreurs en chemin : apt bloqué par les mises à jour automatiques, paquets introuvables (404), royaume Kerberos mal saisi (DOMAIN.LOCAL au lieu de DOMAIN.LAN), un ancien smb.conf qui bloquait le provisionnement, et la résolution DNS cassée sur le client après avoir désactivé systemd-resolved.</p>
+
+            <h4 class="h6 text-primary">④ Analyse</h4>
+            <p>Ces erreurs venaient surtout d'un manque de compréhension de ce que faisaient les commandes. J'ai appris que la liste des paquets doit être mise à jour (apt update) avant d'installer, que le royaume Kerberos, le domaine Samba et le nom complet du serveur doivent être cohérents, et que le serveur DNS de Samba a besoin d'un forwarder externe (et non 127.0.0.1) pour résoudre les noms d'Internet.</p>
+
+            <h4 class="h6 text-primary">⑤ Conclusion</h4>
+            <p>Avant de taper une commande d'un sujet, je cherche maintenant à comprendre ce qu'elle modifie, pour savoir revenir en arrière en cas de problème. Pour installer un poste client dans un domaine, la configuration DNS du client est l'étape clé.</p>
+
+            <h4 class="h6 text-primary">⑥ Plan d'action</h4>
+            <p class="mb-0">Refaire le TP seul, du début à la fin, et rédiger ma propre procédure d'installation d'un poste client dans le domaine, avec les vérifications à chaque étape (host, kinit, smbclient).</p>
+        </div>
+    </div>
+
+    <p class="fw-bold mb-1">AC en cours :</p>
+    <ul class="mb-5">
+        <li>AC11.01 – Maîtriser les lois fondamentales de l'électricité</li>
+        <li>AC11.02 – Comprendre l'architecture des systèmes numériques et le codage de l'information (R1.01)</li>
+        <li>AC11.03 – Configurer les fonctions de base du réseau local (R1.01, R1.08)</li>
+        <li>AC11.04 – Maîtriser les rôles et les principes des systèmes d'exploitation (R1.01, R1.08)</li>
+        <li>AC11.05 – Identifier les dysfonctionnements du réseau local (R1.01, SAÉ 1.03)</li>
+    </ul>
+
+
+    {# ===================== RT2 ===================== #}
+    <h2 class="border-bottom pb-2">RT2 – Connecter les entreprises et les usagers</h2>
+    <p class="text-body-secondary">Niveau 1 – Découvrir les transmissions et la ToIP</p>
+
+    <p class="fw-bold mb-1">AC en cours :</p>
+    <ul class="mb-5">
+        <li>AC12.01 – Mesurer et analyser les signaux (SAÉ 1.03)</li>
+        <li>AC12.02 – Caractériser des systèmes de transmissions élémentaires</li>
+        <li>AC12.03 – Déployer des supports de transmission (SAÉ 1.03)</li>
+        <li>AC12.04 – Connecter les systèmes de ToIP</li>
+        <li>AC12.05 – Communiquer avec un tiers et adapter son discours (SAÉ 1.03)</li>
+    </ul>
+
+
+    {# ===================== RT3 ===================== #}
+    <h2 class="border-bottom pb-2">RT3 – Créer des outils et des applications informatiques pour les R&T</h2>
+    <p class="text-body-secondary">Niveau 1 – S'intégrer dans un service informatique</p>
+
+    {# ----- AC13.01 ----- #}
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3 class="h5 card-title">AC13.01 – Utiliser un système informatique et ses outils</h3>
+            <p>
+                <span class="badge bg-primary">R1.08</span>
+                <span class="badge bg-secondary">Auto-évaluation : 2 / 4</span>
+            </p>
+
+            <div class="row mb-3">
+                <div class="col-md-7">
+                    <a href="/images/portfolio/ac13-01.png" target="_blank">
+                        <img src="/images/portfolio/ac13-01.png" class="img-fluid rounded border" alt="Capture du terminal Ubuntu">
+                    </a>
+                </div>
+                <div class="col-md-5">
+                    <p><strong>Preuve :</strong> capture d'écran, 23/11/2026.</p>
+                    <p>Cette capture montre que je sais utiliser les outils de Linux, comme les commandes dans le terminal.</p>
+                </div>
+            </div>
+
+            <h4 class="h6 text-primary">① Expérience</h4>
+            <p>En R1.08, j'ai découvert les commandes Linux sur une machine virtuelle Ubuntu. Sur ma capture, j'utilise le terminal pour me déplacer dans les dossiers (cd, ls), créer et organiser des fichiers et des dossiers (touch, mkdir, rmdir, mv) et modifier un fichier avec l'éditeur nano.</p>
+
+            <h4 class="h6 text-primary">③ Évaluation</h4>
+            <p>Je sais utiliser les commandes de base du terminal pour naviguer et gérer des fichiers. On voit aussi sur ma capture une erreur de mv (« Aucun fichier ou dossier de ce type ») : la commande ne trouvait pas les fichiers à déplacer.</p>
+
+            <h4 class="h6 text-primary">④ Analyse</h4>
+            <p>J'ai appris à manipuler l'arborescence Linux (dossier personnel ~, chemins relatifs et absolus) et à créer plusieurs fichiers d'un coup avec les accolades (SW{01..16}). L'erreur de mv vient d'un chemin ou d'un nom de fichier incorrect, d'où l'importance de vérifier avec ls avant d'agir.</p>
+
+            <h4 class="h6 text-primary">⑤ Conclusion</h4>
+            <p>Le terminal est plus rapide que l'interface graphique pour les opérations répétitives, à condition de bien vérifier où l'on se trouve et ce que contient le dossier.</p>
+
+            <h4 class="h6 text-primary">⑥ Plan d'action</h4>
+            <p class="mb-0">M'entraîner à écrire de petits scripts Bash pour automatiser ces manipulations, et approfondir les droits sur les fichiers (chmod, chown).</p>
+        </div>
+    </div>
+
+    {# ----- AC13.04 ----- #}
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3 class="h5 card-title">AC13.04 – Connaître l'architecture et les technologies d'un site Web</h3>
+            <p>
+                <span class="badge bg-primary">SAÉ 1.04</span>
+                <span class="badge bg-secondary">Auto-évaluation : 2 / 4</span>
+            </p>
+
+            <div class="row mb-3">
+                <div class="col-md-7">
+                    <a href="/images/portfolio/architecture.svg" target="_blank">
+                        <img src="/images/portfolio/architecture.svg" class="img-fluid rounded border" alt="Schéma d'architecture du site">
+                    </a>
+                </div>
+                <div class="col-md-5">
+                    <p><strong>Preuve :</strong> schéma d'architecture de mon site Symfony.</p>
+                    <p>Il montre le trajet d'une requête : le navigateur demande une page, public/index.php la reçoit, le routeur trouve le bon contrôleur, qui génère la page avec un template Twig hérité de base.html.twig.</p>
+                </div>
+            </div>
+
+            <h4 class="h6 text-primary">① Expérience</h4>
+            <p>Pour la SAÉ 1.04, j'ai créé mon site portfolio avec le framework Symfony : un contrôleur qui définit les routes de chaque page, des templates Twig qui héritent d'un modèle commun (base.html.twig) avec le menu, et la mise en forme avec Bootstrap et un thème Bootswatch. Le site est lancé avec le serveur local de Symfony.</p>
+
+            <h4 class="h6 text-primary">② Sentiments</h4>
+            <p>J'ai été frustré par les messages d'erreur à répétition au début, quand une page qui semblait correcte ne s'affichait pas.</p>
+
+            <h4 class="h6 text-primary">③ Évaluation</h4>
+            <p>Le site fonctionne : 6 pages, un menu commun, une page CV avec téléchargement en PDF et cette page portfolio. Les difficultés : des erreurs 404 (j'appelais /about alors que la route était /a-propos), des templates introuvables (nom de fichier différent de celui du contrôleur), un bloc Twig défini deux fois et un lien du menu qui pointait vers une route supprimée.</p>
+
+            <h4 class="h6 text-primary">④ Analyse</h4>
+            <p>J'ai compris l'architecture d'un site Symfony : une URL appelle une route, la route appelle une fonction du contrôleur, qui affiche un template Twig. Chaque erreur correspondait à une rupture dans cette chaîne. J'ai aussi appris la différence entre l'adresse d'une page et le nom de sa route, utilisé par path() dans les liens.</p>
+
+            <h4 class="h6 text-primary">⑤ Conclusion</h4>
+            <p>Je lis maintenant le message d'erreur de Symfony en entier, car il indique précisément le fichier et la cause. La commande php bin/console debug:router permet de vérifier les routes qui existent.</p>
+
+            <h4 class="h6 text-primary">⑥ Plan d'action</h4>
+            <p class="mb-0">Ajouter une base de données (Doctrine) pour un formulaire de contact qui enregistre les messages, et apprendre à mettre le site en ligne sur un hébergeur.</p>
+        </div>
+    </div>
+
+    {# ----- AC13.06 ----- #}
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3 class="h5 card-title">AC13.06 – S'intégrer dans un environnement propice au développement et au travail collaboratif</h3>
+            <p>
+                <span class="badge bg-primary">SAÉ 1.04</span>
+                <span class="badge bg-secondary">Auto-évaluation : 4 / 4</span>
+            </p>
+
+            <h4 class="h6 text-primary">① Expérience</h4>
+            <p>Pour la SAÉ 1.04, j'ai versionné mon site Symfony avec Git dans un dépôt GitHub (sae104-enis), alimenté par des commits et des push réguliers depuis VS Code. J'ai ensuite partagé le dépôt privé avec mon enseignant et déposé son URL sur Moodle.</p>
+
+            <h4 class="h6 text-primary">② Sentiments</h4>
+            <p>J'étais frustré quand mes fichiers n'apparaissaient pas sur GitHub alors que je pensais avoir tout envoyé.</p>
+
+            <h4 class="h6 text-primary">③ Évaluation</h4>
+            <p>Les commits et les push fonctionnent et je vérifie le résultat sur GitHub. Au début pourtant, GitHub ne montrait qu'un dossier vide à la place de mon projet Symfony.</p>
+
+            <h4 class="h6 text-primary">④ Analyse</h4>
+            <p>La commande symfony new avait créé un deuxième dépôt Git à l'intérieur du mien. J'ai dû le retirer de l'index (git rm --cached) et supprimer le .git en trop. J'ai compris la différence entre le dépôt local et le dépôt distant (un commit n'envoie rien, il faut un push), le rôle du .gitignore, et pourquoi il faut lancer composer install après avoir cloné le projet sur un autre PC.</p>
+
+            <h4 class="h6 text-primary">⑤ Conclusion</h4>
+            <p>Je vérifie maintenant avec git status avant chaque commit. Dans un dépôt existant, je crée un projet Symfony avec l'option --no-git.</p>
+
+            <h4 class="h6 text-primary">⑥ Plan d'action</h4>
+            <p class="mb-0">D'ici la fin du S2, utiliser les branches et les pull requests sur un projet à deux, pour apprendre à résoudre des conflits.</p>
+        </div>
+    </div>
+
+    <p class="fw-bold mb-1">AC en cours :</p>
+    <ul class="mb-5">
+        <li>AC13.02 – Lire, exécuter, corriger et modifier un programme (R1.07, R1.08)</li>
+        <li>AC13.03 – Traduire un algorithme dans un langage donné (R1.07, R1.08)</li>
+        <li>AC13.05 – Choisir les mécanismes de gestion de données adaptés (R1.07)</li>
+    </ul>
+{% endblock %}
