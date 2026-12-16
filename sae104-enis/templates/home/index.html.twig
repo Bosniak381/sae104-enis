@@ -39,4 +39,30 @@
             </div>
         </div>
     </section>
+
+    
+    <div id="particules"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@3/tsparticles.slim.bundle.min.js"></script>
+    <script>
+        (async () => {
+            await loadSlim(tsParticles);
+            await tsParticles.load({
+                id: "particules",
+                options: {
+                    fullScreen: { enable: true, zIndex: -1 },
+                    background: { image: "linear-gradient(160deg, #ffffff 0%, #e9ecef 100%)" },
+                    particles: {
+                        number: { value: 450 },
+                        color: { value: "#000000" },
+                        size: { value: { min: 0.5, max: 2 } },
+                        opacity: {
+                            value: { min: 0.15, max: 0.6 },
+                            animation: { enable: true, speed: 0.9 }
+                        },
+                        move: { enable: true, direction: "bottom", speed: 2, outModes: "out" }
+                    }
+                }
+            });
+        })();
+    </script>
 {% endblock %}

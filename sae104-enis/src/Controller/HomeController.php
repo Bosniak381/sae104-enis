@@ -39,4 +39,10 @@ final class HomeController extends AbstractController
         return $this->render('home/cv.html.twig');
     }
 
+    #[Route('/portfolio', name: 'app_portfolio')]
+    public function portfolio(): Response
+    {
+        return $this->render('home/portfolio.html.twig');
+    }
+
 }
